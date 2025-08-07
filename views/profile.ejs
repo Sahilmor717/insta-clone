@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title><%= username %>'s Profile</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      padding: 20px;
+      color: #333;
+    }
+
+    .profile-container {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 20px;
+    }
+
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ccc;
+    }
+
+    .user-info h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .stats {
+      margin: 10px 0;
+    }
+
+    .stats span {
+      margin-right: 20px;
+      font-weight: bold;
+    }
+
+    .bio {
+      margin: 10px 0;
+      white-space: pre-wrap;
+    }
+
+    .edit-section {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .edit-section textarea {
+      width: 300px;
+      height: 60px;
+      resize: none;
+    }
+
+    .posts-section {
+      margin-top: 30px;
+    }
+
+    .posts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .posts img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      padding: 5px 10px;
+      background-color: #0095f6;
+      color: white;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background-color: #0077cc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-container">
+    <img src="<%= profileImg ? profileImg : '/default-avatar.png' %>" alt="Profile Picture" class="profile-pic">
+
+    <div class="user-info">
+      <h2><%= username %></h2>
+
+      <div class="stats">
+        <span><%= posts.length %> posts</span>
+        <span><%= followers.length %> followers</span>
+        <span><%= following.length %> following</span>
+      </div>
+
+      <div class="bio">
+        <% if (bio && bio.trim()) { %>
+          <p><%= bio %></p>
+        <% } else { %>
+          <p>No bio yet</p>
+        <% } %>
+      </div>
+
+      <% if (isOwnProfile) { %>
+        <button onclick="toggleEdit()">Edit Profile</button>
+
+        <div class="edit-section" id="editSection">
+          <form action="/updatebio" method="POST">
+            <textarea name="bio" placeholder="Update your bio"><%= bio %></textarea><br>
+            <button type="submit">Save Bio</button>
+          </form>
+
+          <form action="/updateprofilepic" method="POST" enctype="multipart/form-data">
+            <input type="file" name="profilePic" required><br>
+            <button type="submit">Save Picture</button>
+          </form>
+        </div>
+      <% } else { %>
+        <form action="/toggleFollow" method="POST">
+          <input type="hidden" name="target" value="<%= username %>">
+          <button type="submit"><%= isFollowing ? "Unfollow" : "Follow" %></button>
+        </form>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="posts-section">
+    <h3><%= isOwnProfile ? "Your Posts" : username + "'s Posts" %></h3>
+    <% if (posts.length > 0) { %>
+      <div class="posts">
+        <% posts.forEach(post => { %>
+          <img src="<%= post.imagePath %>" alt="Post">
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p>No posts yet</p>
+    <% } %>
+  </div>
+
+  <script>
+    function toggleEdit() {
+      const section = document.getElementById('editSection');
+      section.style.display = section.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+
+</body>
+</html>

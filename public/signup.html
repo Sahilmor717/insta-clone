@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign up • Instagram</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #fafafa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    .signup-container {
+      background-color: #fff;
+      border: 1px solid #dbdbdb;
+      padding: 40px;
+      width: 100%;
+      max-width: 350px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      background: #fafafa;
+      border: 1px solid #dbdbdb;
+      border-radius: 4px;
+    }
+
+    .signbtn {
+      width: 100%;
+      margin-top: 10px;
+      padding: 8px 0;
+      background-color: #0095f6;
+      color: white;
+      border: none;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .signbtn:hover {
+      background-color: #1877f2;
+    }
+
+    .logingo {
+      background: none;
+      border: none;
+      color: #385185;
+      margin-top: 15px;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .meta-footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: #8e8e8e;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <div class="logo">Instagram</div>
+    <input type="text" class="usernamereg" placeholder="Choose username">
+    <input type="password" class="pwdsign" placeholder="Choose password">
+    <button class="signbtn">Sign Up</button>
+    <button class="logingo">Go to Login Page</button>
+  </div>
+
+  <div class="meta-footer">Meta</div>
+
+  <script>
+    const signbtn = document.querySelector(".signbtn");
+    const logingo = document.querySelector(".logingo");
+
+    signbtn.addEventListener("click", () => {
+      const usernamereg = document.querySelector(".usernamereg").value.trim();
+      const pwdsign = document.querySelector(".pwdsign").value.trim();
+
+      if (!usernamereg || !pwdsign) {
+        alert("Please fill all fields");
+        return;
+      }
+
+      fetch("/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ username: usernamereg, password: pwdsign }),
+      })
+      .then(res => {
+        if (res.ok) {
+          alert("Signup successful");
+          window.location.href = "/";
+        } else {
+          return res.text().then(msg => alert(msg));
+        }
+      });
+    });
+
+    logingo.addEventListener("click", () => {
+      window.location.href = "/";
+    });
+  </script>
+</body>
+</html>

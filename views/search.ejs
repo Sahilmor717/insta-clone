@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search Users</title>
+</head>
+<body>
+  <h1>Search Users</h1>
+  <input id="searchBox" placeholder="Type username" />
+  <button onclick="searchUser()">Search</button>
+
+  <div id="results"></div>
+
+  <script>
+    function searchUser() {
+      var q = document.getElementById('searchBox').value.trim();
+      if (q === '') {
+        document.getElementById('results').innerHTML = '';
+        return;
+      }
+
+      fetch('/searchuser?q=' + encodeURIComponent(q))
+        .then(response => response.json())
+        .then(data => {
+          var resultsDiv = document.getElementById('results');
+          resultsDiv.innerHTML = '';
+          if (data.length === 0) {
+            resultsDiv.innerHTML = 'No users found';
+            return;
+          }
+
+          data.forEach(user => {
+            var div = document.createElement('div');
+            div.textContent = user.username;
+            div.style.cursor = 'pointer';
+            div.style.padding = '5px';
+            div.onclick = function() {
+              window.location.href = '/user/' + encodeURIComponent(user.username);
+            };
+            resultsDiv.appendChild(div);
+          });
+        })
+        .catch(err => {
+          document.getElementById('results').innerHTML = 'Error loading users';
+        });
+    }
+
+    document.getElementById('searchBox').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        searchUser();
+      }
+    });
+  </script>
+</body>
+</html>
