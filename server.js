@@ -100,8 +100,7 @@ function isAuthenticated(req, res, next) {
   res.redirect("/");
 }
 
-// routes
-
+// route
 //for interface 
 app.get("/interface", isAuthenticated, (req, res) => {
   const username = req.session.username;

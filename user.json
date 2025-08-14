@@ -71,8 +71,9 @@
     "bio": "𝐕𝐄𝐑𝐈𝐅𝐈𝐄𝐃™ 𝐀𝐂𝐂𝐎𝐔𝐍𝐓©🇮🇳\r\n❤️#𝕛ꪖꪖ𝕥❤️\r\n🅰🅼🅰🅽 🅼🅾🆁\r\n👑🖤𝟟 𝕁𝕦𝕝𝕪 🖤🎂\r\n🔥ǤΔΜΜΔ ΔΔŁΔ🔥\r\n🏡HEART OF HARYANA",
     "profileImg": "/uploads/1753335871830-aman photo.jpg",
     "followers": [
-      "sam",
-      "Saurav Lakhlan"
+      "Saurav Lakhlan",
+      "chotadon",
+      "sam"
     ],
     "following": []
   },
@@ -108,6 +109,25 @@
     "stories": [],
     "bio": "",
     "profileImg": "",
+    "followers": [],
+    "following": [
+      "sahilmor_17"
+    ]
+  },
+  {
+    "username": "chotadon",
+    "password": "123",
+    "post": [
+      {
+        "id": 1754668197076,
+        "username": "chotadon",
+        "imagePath": "/uploads/1754668197054-My.png",
+        "timestamp": "2025-08-08T15:49:57.076Z"
+      }
+    ],
+    "stories": [],
+    "bio": "uhjhjuh\r\n",
+    "profileImg": "/uploads/1754668071595-My.png",
     "followers": [],
     "following": [
       "sahilmor_17"

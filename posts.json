@@ -106,7 +106,8 @@
     "imagePath": "/uploads/1753693868762-deepu pic 1.jpg",
     "timestamp": "2025-07-28T09:11:08.817Z",
     "likes": [
-      "sam"
+      "sam",
+      "chotadon"
     ],
     "comments": [
       {
@@ -123,7 +124,8 @@
     "timestamp": "2025-08-01T05:29:26.346Z",
     "likes": [
       "sahilmor_17",
-      "sam"
+      "sam",
+      "chotadon"
     ],
     "comments": [
       {
@@ -149,7 +151,8 @@
     "imagePath": "/uploads/1754061403945-aman sign.jpg",
     "timestamp": "2025-08-01T15:16:43.957Z",
     "likes": [
-      "sahilmor_17"
+      "sahilmor_17",
+      "chotadon"
     ],
     "comments": [
       {
@@ -166,6 +169,27 @@
         "username": "sahilmor_17",
         "comment": "efewfew",
         "timestamp": "2025-08-05T05:21:54.024Z"
+      },
+      {
+        "username": "chotadon",
+        "comment": "wow",
+        "timestamp": "2025-08-08T15:49:38.820Z"
+      }
+    ]
+  },
+  {
+    "id": 1754668197076,
+    "username": "chotadon",
+    "imagePath": "/uploads/1754668197054-My.png",
+    "timestamp": "2025-08-08T15:49:57.076Z",
+    "likes": [
+      "chotadon"
+    ],
+    "comments": [
+      {
+        "username": "chotadon",
+        "comment": "nice",
+        "timestamp": "2025-08-08T15:51:34.100Z"
       }
     ]
   }

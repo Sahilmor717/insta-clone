@@ -38,6 +38,7 @@
     .stats span {
       margin-right: 20px;
       font-weight: bold;
+      cursor: pointer;
     }
 
     .bio {
@@ -72,6 +73,12 @@
       object-fit: cover;
       border-radius: 4px;
       border: 1px solid #ccc;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .posts img:hover {
+      transform: scale(1.03);
     }
 
     button {
@@ -87,6 +94,42 @@
     button:hover {
       background-color: #0077cc;
     }
+
+    /* Modal Styles */
+    .modal {
+      display: none; 
+      position: fixed; 
+      z-index: 9999; 
+      padding-top: 50px; 
+      left: 0;
+      top: 0;
+      width: 100%; 
+      height: 100%; 
+      overflow: auto; 
+      background-color: rgba(0,0,0,0.9);
+    }
+
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 8px;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: white;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: #ccc;
+    }
   </style>
 </head>
 <body>
@@ -99,8 +142,8 @@
 
       <div class="stats">
         <span><%= posts.length %> posts</span>
-        <span><%= followers.length %> followers</span>
-        <span><%= following.length %> following</span>
+        <span onclick="getfollower()"><%= followers.length %> followers</span>
+        <span onclick="getfollowing()"><%= following.length %> following</span>
       </div>
 
       <div class="bio">
@@ -147,11 +190,47 @@
     <% } %>
   </div>
 
+  <!-- Modal for image preview -->
+  <div id="imageModal" class="modal">
+    <span class="close">&times;</span>
+    <img class="modal-content" id="modalImg">
+  </div>
+
   <script>
     function toggleEdit() {
       const section = document.getElementById('editSection');
       section.style.display = section.style.display === 'block' ? 'none' : 'block';
     }
+
+    function getfollower(){
+      alert("coming soon");
+    }
+
+    function getfollowing(){
+      alert("coming soon");
+    }
+
+    // Modal functionality
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeBtn = document.querySelector(".close");
+
+    document.querySelectorAll(".posts img").forEach(img => {
+      img.addEventListener("click", () => {
+        modal.style.display = "block";
+        modalImg.src = img.src;
+      });
+    });
+
+    closeBtn.onclick = () => {
+      modal.style.display = "none";
+    };
+
+    modal.onclick = (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    };
   </script>
 
 </body>
